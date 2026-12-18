@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.log
+.env
+.env.local
+TestResults/
+src/Api/Data/bs-calendar.local.json
+.DS_Store
+playwright-report/

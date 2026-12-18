@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend build and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore Ims.slnx
+
+      - name: Build (also generates OpenAPI document)
+        run: dotnet build Ims.slnx --no-restore -c Release
+
+      - name: Check OpenAPI document is up to date
+        run: git diff --exit-code -- src/Web/openapi/openapi.json
+
+      - name: Unit tests
+        run: dotnet test tests/UnitTests/Ims.UnitTests.csproj --no-build -c Release --logger "console;verbosity=normal"
+
+      - name: Architecture tests
+        run: dotnet test tests/ArchitectureTests/Ims.ArchitectureTests.csproj --no-build -c Release --logger "console;verbosity=normal"
+
+      - name: Integration tests (Testcontainers PostgreSQL 16)
+        run: dotnet test tests/IntegrationTests/Ims.IntegrationTests.csproj --no-build -c Release --logger "console;verbosity=normal"
+
+  frontend:
+    name: Frontend typecheck, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11.15.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: src/Web/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: src/Web
+        run: pnpm install --frozen-lockfile
+
+      - name: Regenerate typed API client
+        working-directory: src/Web
+        run: pnpm openapi:generate
+
+      - name: Check generated OpenAPI types are up to date
+        run: git diff --exit-code -- src/Web/openapi/openapi.json src/Web/src/api/schema.d.ts
+
+      - name: Typecheck
+        working-directory: src/Web
+        run: pnpm typecheck
+
+      - name: Unit tests
+        working-directory: src/Web
+        run: pnpm test
+
+      - name: Build (includes PWA service worker)
+        working-directory: src/Web
+        run: pnpm build

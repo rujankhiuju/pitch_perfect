@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>Ims.ArchitectureTests</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Api/Ims.Api.csproj" />
+    <ProjectReference Include="../../src/Shared/Ims.Shared.csproj" />
+    <ProjectReference Include="../../src/Modules/Identity/Ims.Identity.csproj" />
+    <ProjectReference Include="../../src/Modules/Catalog/Ims.Catalog.csproj" />
+    <ProjectReference Include="../../src/Modules/Inventory/Ims.Inventory.csproj" />
+    <ProjectReference Include="../../src/Modules/Sales/Ims.Sales.csproj" />
+    <ProjectReference Include="../../src/Modules/Purchase/Ims.Purchase.csproj" />
+    <ProjectReference Include="../../src/Modules/Accounting/Ims.Accounting.csproj" />
+    <ProjectReference Include="../../src/Modules/Tax/Ims.Tax.csproj" />
+    <ProjectReference Include="../../src/Modules/Sync/Ims.Sync.csproj" />
+    <ProjectReference Include="../../src/Modules/Reporting/Ims.Reporting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

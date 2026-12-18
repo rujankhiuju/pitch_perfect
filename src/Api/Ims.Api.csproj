@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Ims.Api</RootNamespace>
+    <UserSecretsId>ims-api-dev</UserSecretsId>
+    <OpenApiGenerateDocuments>true</OpenApiGenerateDocuments>
+    <OpenApiDocumentsDirectory>$(MSBuildProjectDirectory)/../Web/openapi</OpenApiDocumentsDirectory>
+    <OpenApiGenerateDocumentsOptions>--file-name openapi</OpenApiGenerateDocumentsOptions>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Shared/Ims.Shared.csproj" />
+    <ProjectReference Include="../Modules/Identity/Ims.Identity.csproj" />
+    <ProjectReference Include="../Modules/Catalog/Ims.Catalog.csproj" />
+    <ProjectReference Include="../Modules/Inventory/Ims.Inventory.csproj" />
+    <ProjectReference Include="../Modules/Sales/Ims.Sales.csproj" />
+    <ProjectReference Include="../Modules/Purchase/Ims.Purchase.csproj" />
+    <ProjectReference Include="../Modules/Accounting/Ims.Accounting.csproj" />
+    <ProjectReference Include="../Modules/Tax/Ims.Tax.csproj" />
+    <ProjectReference Include="../Modules/Sync/Ims.Sync.csproj" />
+    <ProjectReference Include="../Modules/Reporting/Ims.Reporting.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Extensions.ApiDescription.Server">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Serilog.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="Data/bs-calendar.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>
